@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule World | Prototype</title>
+<meta name="description" content="A clickable prototype for Capsule World, an app that builds a capsule wardrobe from the closet you already own.">
+<meta name="robots" content="noindex">
+<link href="../images/66569c76c0de5ae7fa67127a_n-favicon.png" rel="shortcut icon" type="image/x-icon">
+<link href="app.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+  <div class="stage-head">
+    <h1>Capsule World</h1>
+    <p>A clickable prototype. Upload photos of your closet and get a capsule made from what you own.</p>
+  </div>
+
+  <div class="phone" id="phone" aria-label="Capsule World prototype"></div>
+  <input type="file" id="upload" accept="image/*" multiple hidden>
+  <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+
+  <p class="stage-foot">
+    Tap the upload icon to add photos, tag each piece, then tap Suggest my capsule. No photos to hand? Use the sample closet.
+  </p>
+
+<script src="app.js"></script>
+</body>
+</html>
