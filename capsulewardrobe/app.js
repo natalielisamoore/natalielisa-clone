@@ -29,6 +29,19 @@
     { img:'demo/print-trouser.jpg', name:'Print trouser'                 }
   ];
 
+  // a hypothetical winter closet, already made into a capsule
+  var WINTER = [
+    { name:'Cream cable knit',       cat:'top'    },
+    { name:'Grey merino turtleneck', cat:'top'    },
+    { name:'Black long-sleeve tee',  cat:'top'    },
+    { name:'Striped Breton top',     cat:'top'    },
+    { name:'Dark wool trouser',      cat:'bottom' },
+    { name:'Black straight jean',    cat:'bottom' },
+    { name:'Brown corduroy skirt',   cat:'bottom' },
+    { name:'Camel wool coat',        cat:'layer'  },
+    { name:'Charcoal cardigan',      cat:'layer'  }
+  ];
+
   var LOOK_TITLES = ['Monday, early', 'Long lunch', 'Out after work', 'Saturday, slow'];
 
   /* ── STATE ─────────────────────────────────────── */
@@ -37,7 +50,8 @@
     screen: 'closet',
     detailId: null,
     closet: [],      // { id, name, cat|null, img|null }
-    capsule: {}      // id -> true
+    capsule: {},     // id -> true
+    capTitle: null   // a named capsule, e.g. the winter example
   };
 
   var nextId = 1;
@@ -84,6 +98,7 @@
   // the suggestion: up to four tops, three bottoms and one layer from the closet
   function suggest() {
     state.capsule = {};
+    state.capTitle = null;
     var t = tagged();
     CATS.forEach(function (cat) {
       ofCat(t, cat).slice(0, CAP_LIMIT[cat]).forEach(function (p) { state.capsule[p.id] = true; });
@@ -234,7 +249,7 @@
         '<h2 class="h-screen">Your closet</h2>' +
         '<p class="small muted" style="margin-bottom:18px">Photograph the pieces you already have. We suggest a capsule from them, and show you every outfit it makes.</p>' +
         UploadTile() +
-        '<div style="margin-top:18px">' + PrimaryButton('Try it with a sample closet', 'sample', 'ghost') + '</div>' +
+        '<div style="margin-top:18px">' + PrimaryButton('Try it with a sample closet', 'sample', 'ghost') + PrimaryButton('See a winter capsule', 'winter', 'ghost') + '</div>' +
         '</div>';
     }
     return '<div class="screen-pad">' +
@@ -262,8 +277,8 @@
     var ps = ids.map(byId), n = outfitsFor(ids);
     var t = ofCat(ps, 'top').length, b = ofCat(ps, 'bottom').length, l = ofCat(ps, 'layer').length;
     return '<div class="screen-pad">' +
-      '<p class="eyebrow">From your closet</p>' +
-      '<h2 class="h-screen">Your capsule</h2>' +
+      '<p class="eyebrow">' + (state.capTitle ? 'Example closet' : 'From your closet') + '</p>' +
+      '<h2 class="h-screen">' + esc(state.capTitle || 'Your capsule') + '</h2>' +
       '<p>These ' + ids.length + ' pieces make <b>' + plural(n, 'outfit', 'outfits') + '</b>.</p>' +
       '<p style="margin-bottom:14px">' + OutfitBadge(n) + '</p>' +
       '<div class="grid" style="margin:22px 0">' + ps.map(PieceCard).join('') + '</div>' +
@@ -491,6 +506,9 @@
     } else if (act === 'sample') {
       addPieces(DEMO);
       render();
+    } else if (act === 'winter') {
+      loadWinter();
+      go('capsule');
     } else if (act === 'suggest') {
       suggest();
       go('capsule');
@@ -505,6 +523,15 @@
       back();
     }
   });
+
+  // the winter example: its own closet, every piece in the capsule
+  function loadWinter() {
+    state.closet = []; state.capsule = {};
+    addPieces(WINTER);
+    state.closet.forEach(function (p) { state.capsule[p.id] = true; });
+    state.capTitle = 'Winter capsule';
+  }
+  if (/[?&]winter\b/.test(location.search)) { loadWinter(); state.screen = 'capsule'; }
 
   // ?demo opens the worked example: closet filled, one piece still to tag
   if (/[?&]demo\b/.test(location.search)) addPieces(DEMO);
