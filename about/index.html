@@ -1028,11 +1028,18 @@ slider1();
   var slides = [].slice.call(wrap.querySelectorAll('.nat-slide'));
   if (slides.length < 2) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* The new photo fades in ON TOP of the old one, which stays fully opaque
+     until it is covered, so nothing underneath ever shows through mid-fade. */
   var i = 0;
+  slides[0].style.zIndex = 1;
   setInterval(function () {
-    slides[i].classList.remove('is-on');
+    var prev = slides[i];
     i = (i + 1) % slides.length;
-    slides[i].classList.add('is-on');
+    var next = slides[i];
+    prev.style.zIndex = 1;
+    next.style.zIndex = 2;
+    next.classList.add('is-on');
+    setTimeout(function () { prev.classList.remove('is-on'); prev.style.zIndex = 0; }, 1500);
   }, 4000);
 })();
 </script>
