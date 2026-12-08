@@ -71,6 +71,20 @@
       cursor: grab;
       touch-action: pan-y;
     }
+    .seal-enter {
+      font-family: 'PP Neue Montreal', sans-serif;
+      font-weight: 400;
+      font-size: clamp(13px, 1vw, 18px);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #000;
+      text-decoration: none;
+      padding: 0.9em 2.6em 0.9em 2.84em;
+      border: 1px solid #000;
+      border-radius: 999px;
+      transition: background-color .3s, color .3s;
+    }
+    .seal-enter:hover, .seal-enter:focus-visible { background: #000; color: #fdf4f2; }
     model-viewer.grabbing { cursor: grabbing; }
     model-viewer:focus, model-viewer:focus-visible { outline: none; }
   </style>
@@ -104,6 +118,8 @@
     interpolation-decay="160">
   </model-viewer>
 
+  <a class="seal-enter" href="/">Enter</a>
+
   <script>
     (function () {
       var mv = document.getElementById('seal');
@@ -121,6 +137,7 @@
       });
     })();
   </script>
+  <script src="../cursor.js"></script><script src="../ambient.js"></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 </body>
 </html>
