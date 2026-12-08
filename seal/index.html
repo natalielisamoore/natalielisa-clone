@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natalie Moore</title>
+  <link rel="preload" href="Silver_Seal_Web_Original_Scratches.glb" as="fetch" crossorigin>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #f5c5d8; /* Ballet Pink, same as the squirrel renders */
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100svh;
+    }
+    /* Square stage that always fits inside the viewport, so the seal is never cropped */
+    model-viewer {
+      width: min(86vw, 86svh, 900px);
+      height: min(86vw, 86svh, 900px);
+      background-color: transparent;
+      --poster-color: transparent;
+      --progress-bar-height: 0px;
+      border: 0;
+      outline: none;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    model-viewer.grabbing { cursor: grabbing; }
+    model-viewer:focus, model-viewer:focus-visible { outline: none; }
+  </style>
+</head>
+<body>
+  <!-- Look settings come from the Model Viewer Editor export, unchanged:
+       tone-mapping="neutral", shadow-intensity="0", environment-image + exposure="0.36". -->
+  <model-viewer
+    id="seal"
+    src="Silver_Seal_Web_Original_Scratches.glb"
+    poster="poster.webp"
+    alt="Silver squirrel seal"
+    tone-mapping="neutral"
+    shadow-intensity="0"
+    environment-image="Silver_Seal_Balanced_Studio_V2.hdr"
+    exposure="0.36"
+    camera-controls
+    disable-zoom
+    disable-pan
+    disable-tap
+    interaction-prompt="none"
+    auto-rotate
+    auto-rotate-delay="3000"
+    rotation-per-second="14deg"
+    min-camera-orbit="-Infinity 0deg auto"
+    max-camera-orbit="Infinity 180deg auto"
+    interpolation-decay="160">
+  </model-viewer>
+
+  <script>
+    (function () {
+      var mv = document.getElementById('seal');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function applyMotion() {
+        if (reduce.matches) mv.removeAttribute('auto-rotate');
+        else mv.setAttribute('auto-rotate', '');
+      }
+      applyMotion();
+      reduce.addEventListener('change', applyMotion);
+
+      mv.addEventListener('pointerdown', function () { mv.classList.add('grabbing'); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) {
+        mv.addEventListener(e, function () { mv.classList.remove('grabbing'); });
+      });
+    })();
+  </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</body>
+</html>
