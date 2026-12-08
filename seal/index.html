@@ -87,12 +87,21 @@
     .seal-enter:hover, .seal-enter:focus-visible { background: #000; color: #fdf4f2; }
     model-viewer.grabbing { cursor: grabbing; }
     model-viewer:focus, model-viewer:focus-visible { outline: none; }
+
+    /* Phone: four lines, larger type filling the width, smaller seal below */
+    @media (max-width: 600px) {
+      body { justify-content: flex-start; gap: 0; padding: 7svh 4vw 5svh; }
+      .seal-head { font-size: 7.8vw; line-height: 1.65; }
+      .seal-head .m { display: block; white-space: nowrap; }
+      model-viewer { width: 62vw; height: 62vw; margin-top: 7svh; }
+      .seal-enter { margin-top: 5svh; }
+    }
   </style>
 </head>
 <body>
   <h1 class="seal-head">
-    <span class="line"><span class="pink">Translating</span> thought into <span class="dv">Evocative</span> <span class="hl">visuals</span></span>
-    <span class="line">through <span class="hl"><span class="dv cap">D</span>eep <span class="dv cap tuck">C</span>ollaboration</span> and <span class="pink">Storytelling.</span></span>
+    <span class="line"><span class="m"><span class="pink">Translating</span> thought into</span> <span class="m"><span class="dv">Evocative</span> <span class="hl">visuals</span></span></span>
+    <span class="line"><span class="m">through <span class="hl"><span class="dv cap">D</span>eep <span class="dv cap tuck">C</span>ollaboration</span></span> <span class="m">and <span class="pink">Storytelling.</span></span></span>
   </h1>
   <!-- Look settings come from the Model Viewer Editor export, unchanged:
        tone-mapping="neutral", shadow-intensity="0", environment-image + exposure="0.36". -->
