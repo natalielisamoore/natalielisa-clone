@@ -51,6 +51,7 @@
     box-shadow:0 34px 80px rgba(0,0,0,.14);
   }
   .hero .card img{display:block;width:100%;height:auto;}
+  .hero .card img.mono-hero{width:min(58%,400px);margin:0 auto;padding-block:clamp(28px,6vw,64px);box-sizing:content-box;}
   .hero .statement{margin:clamp(34px,4vw,60px) auto 0;}
   .hero .statement p{font-size:clamp(18px,1.5vw,26px);line-height:1.55;}
   .meta-row{
@@ -115,6 +116,11 @@
 
   @media(max-width:880px){
     body{padding:12px 0;overflow-x:hidden;}
+    .wrap,.annot{padding-inline:22px;}
+    p,.hero .statement p,.lead p,.handnote p{text-align:left;}
+    .hero .statement p{font-size:17px;}
+    .lead p,.handnote p{font-size:19px;}
+    .sub{font-size:14px;}
     h1{font-size:clamp(30px,11vw,64px);}
     .sec-head h2{font-size:clamp(26px,7vw,48px);}
     .eyebrow{letter-spacing:.2em;}
@@ -141,7 +147,7 @@
 </header>
 
 <section class="hero wrap">
-  <div class="card"><img src="annalisa-monogram.png" alt="Anna Lisa A and L monogram" style="width:auto;max-height:560px;margin:0 auto;padding:8% 0"></div>
+  <div class="card"><img src="annalisa-monogram.png" alt="Anna Lisa A and L monogram" class="mono-hero"></div>
   <div class="statement">
     <p>This logo pairs a flowing hand-lettered script with a spaced, classic serif, so it feels personal and warm while still reading as professional and trusted. A single blush pink keeps the whole mark gentle and quietly luxurious. The lines that hold it together give the softness some structure, the way good care feels both kind and precise.</p>
     <div class="meta-row">
