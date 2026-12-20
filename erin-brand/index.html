@@ -41,7 +41,9 @@ h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2rem,4.5
 .s-arc{font-family:'Archivo',sans-serif;font-size:1.15rem;line-height:1.5;color:var(--body)!important}
 .s-bal{font-family:'Ballerino',cursive;font-size:clamp(2.4rem,5.5vw,3.4rem)}
 .s-men{font-family:'Menlo Web',Menlo,monospace;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase}
-.swatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.2rem}
+.swatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
+.sw--under{grid-column:2}
+@media (max-width:640px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.sw--under{grid-column:auto}}
 .sw{display:flex;flex-direction:column;gap:.15rem}
 .chip{display:block;aspect-ratio:1/1;border-radius:18px;border:1px solid var(--hair);margin-bottom:.6rem}
 .sw b{font-weight:600;color:var(--ink);font-size:.95rem}
@@ -86,7 +88,7 @@ footer{margin-top:4rem;font-size:.82rem;color:var(--soft)}
 
   <section>
     <h2>Colour</h2>
-    <ul class="swatches"><li class="sw"><span class="chip" style="background:#D890A9"></span><b>Logo pink</b><code>#D890A9</code><small>The logo</small></li><li class="sw"><span class="chip" style="background:#F6E4E0"></span><b>Logo blush</b><code>#F6E4E0</code><small>The logo on dark grounds</small></li><li class="sw"><span class="chip" style="background:#FAF3EE"></span><b>Cream</b><code>#FAF3EE</code><small>Page background</small></li><li class="sw"><span class="chip" style="background:#F7E7DF"></span><b>Blush</b><code>#F7E7DF</code><small>Full sections</small></li><li class="sw"><span class="chip" style="background:#FFC2A7"></span><b>Peach</b><code>#FFC2A7</code><small>Soft glow only, never a fill</small></li><li class="sw"><span class="chip" style="background:#FFCA2C"></span><b>Marigold</b><code>#FFCA2C</code><small>Buttons only</small></li><li class="sw"><span class="chip" style="background:#C9A84C"></span><b>Gold</b><code>#C9A84C</code><small>Borders and accents</small></li><li class="sw"><span class="chip" style="background:#E9C766"></span><b>Light gold</b><code>#E9C766</code><small>Underlines, highlights</small></li><li class="sw"><span class="chip" style="background:#F5C6C6"></span><b>Rose</b><code>#F5C6C6</code><small>Soft accent</small></li><li class="sw"><span class="chip" style="background:#BF5468"></span><b>Deep rose</b><code>#BF5468</code><small>Accent with weight</small></li><li class="sw"><span class="chip" style="background:#3D332B"></span><b>Charcoal</b><code>#3D332B</code><small>Headings</small></li><li class="sw"><span class="chip" style="background:#85776A"></span><b>Soft ink</b><code>#85776A</code><small>Secondary text</small></li><li class="sw"><span class="chip" style="background:#121110"></span><b>Near-black</b><code>#121110</code><small>Body text</small></li></ul>
+    <ul class="swatches"><li class="sw"><span class="chip" style="background:#121110"></span><b>Ink</b><code>#121110</code><small>Text</small></li><li class="sw"><span class="chip" style="background:#D890A9"></span><b>Rose</b><code>#D890A9</code><small>The logo</small></li><li class="sw"><span class="chip" style="background:#F6E4E0"></span><b>Blush</b><code>#F6E4E0</code><small>Grounds</small></li><li class="sw"><span class="chip" style="background:#EBD0BB"></span><b>Sand</b><code>#EBD0BB</code><small>Warm grounds</small></li><li class="sw"><span class="chip" style="background:#F5E0B3"></span><b>Butter</b><code>#F5E0B3</code><small>Soft accent</small></li><li class="sw"><span class="chip" style="background:#FFCA2C"></span><b>Marigold</b><code>#FFCA2C</code><small>Buttons</small></li><li class="sw sw--under"><span class="chip" style="background:#BF5468"></span><b>Deep rose</b><code>#BF5468</code><small>Accent</small></li></ul>
   </section>
 
   <section>
