@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna Lisa: Logo Concept</title>
+<style>
+  :root{
+    --blush:#edc7d7;
+    --ink:#111;
+    --rule:#e6e6e6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:Helvetica,Arial,sans-serif;
+    background:#fff;
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:15px 0;
+  }
+  .wrap{width:100%;padding-inline:clamp(28px,16.5vw,320px);}
+  p{
+    text-align:justify;
+    text-align-last:left;
+    text-wrap:pretty;
+    font-size:clamp(16px,1.15vw,20px);
+  }
+
+  /* ---------- header ---------- */
+  header.top{
+    border-bottom:3px solid var(--ink);
+    padding:clamp(28px,4vw,48px) 0 clamp(20px,2.5vw,32px);
+  }
+  .eyebrow{text-transform:uppercase;letter-spacing:.32em;font-size:clamp(11px,.85vw,14px);font-weight:700;}
+  h1{
+    font-size:clamp(48px,9vw,150px);line-height:.92;font-weight:700;
+    letter-spacing:-.02em;margin:.18em 0 .12em;white-space:nowrap;
+  }
+  .sub{font-size:clamp(15px,1.3vw,22px);font-weight:700;color:#555;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-block:clamp(44px,6vw,96px) clamp(36px,4vw,64px);
+    border-bottom:1px solid var(--rule);
+    text-align:center;
+  }
+  .hero .card{
+    max-width:min(100%,720px);margin:0 auto;background:#fff;
+    box-shadow:0 34px 80px rgba(0,0,0,.14);
+  }
+  .hero .card img{display:block;width:100%;height:auto;}
+  .hero .statement{margin:clamp(34px,4vw,60px) auto 0;}
+  .hero .statement p{font-size:clamp(18px,1.5vw,26px);line-height:1.55;}
+  .meta-row{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    margin-top:clamp(30px,3.5vw,52px);border-top:1px solid var(--rule);
+    padding-top:24px;text-align:left;
+  }
+  .meta-row .k{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;color:#888;}
+  .meta-row .v{font-size:clamp(15px,1.1vw,19px);font-weight:700;margin-top:4px;}
+  .swatch{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--blush);vertical-align:-.05em;margin-right:.4em;border:1px solid rgba(0,0,0,.08);}
+
+  /* ---------- section heading ---------- */
+  .sec-head{padding-block:clamp(48px,6vw,96px) clamp(8px,1vw,18px);}
+  .sec-head h2{font-size:clamp(30px,5vw,72px);line-height:.98;font-weight:700;letter-spacing:-.015em;}
+  .num{font-size:clamp(13px,1vw,16px);font-weight:700;letter-spacing:.2em;color:#888;text-transform:uppercase;}
+
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:16px;color:var(--ink);background:var(--blush);}
+  .tag.k{background:var(--ink);color:#fff;}
+
+  /* ---------- lead line ---------- */
+  .lead{padding-block:clamp(8px,1.5vw,20px) clamp(20px,3vw,44px);}
+  .lead p{font-size:clamp(18px,1.9vw,30px);line-height:1.3;font-weight:700;letter-spacing:-.01em;}
+
+  /* ---------- annotated logo ---------- */
+  .annot{padding-block:clamp(16px,2.5vw,40px) clamp(48px,6vw,96px);padding-inline:clamp(16px,2vw,48px);}
+  .stage{position:relative;width:100%;}
+  .stage .logo{display:block;margin:0 auto;width:min(60%,980px);height:auto;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.12);}
+  .leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;}
+  .leaders line{stroke:var(--ink);stroke-width:1.4;}
+  .leaders circle.end{fill:var(--ink);}
+  .label{position:absolute;width:clamp(150px,14vw,230px);z-index:3;}
+  .label.left{right:82%;text-align:right;}
+  .label.right{left:82%;text-align:left;}
+  .label .tag{margin-bottom:10px;}
+  .label h3{font-size:clamp(17px,1.5vw,25px);line-height:1.06;font-weight:700;letter-spacing:-.01em;margin-bottom:.4em;}
+  .label p{font-size:clamp(13px,.95vw,16px);line-height:1.42;text-align:inherit;text-wrap:pretty;}
+
+  .stage.mono .logo{width:min(38%,560px);box-shadow:none;background:none;}
+  .stage.mono .label.left{right:72%;}
+  .stage.mono .label.right{left:72%;}
+  /* ---------- logo suite ---------- */
+  .suite{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,40px);padding-block:clamp(16px,2vw,32px) clamp(48px,6vw,96px);}
+  .suite figure{margin:0;}
+  .suite .tile{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--rule);box-shadow:0 18px 44px rgba(0,0,0,.10);padding:12%;}
+  .suite .tile img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;}
+  .suite figcaption{margin-top:18px;}
+  .suite figcaption .tag{margin-bottom:10px;}
+  .suite figcaption h3{font-size:clamp(17px,1.5vw,25px);line-height:1.06;font-weight:700;letter-spacing:-.01em;margin-bottom:.4em;}
+  .suite figcaption p{font-size:clamp(13px,.95vw,16px);line-height:1.42;text-align:left;}
+  @media(max-width:880px){.suite{grid-template-columns:1fr;max-width:480px;margin:0 auto;}}
+
+  /* ---------- closing note ---------- */
+  .handnote{padding-block:clamp(44px,6vw,96px);border-top:1px solid var(--rule);}
+  .handnote p{font-size:clamp(17px,1.8vw,28px);line-height:1.3;font-weight:700;letter-spacing:-.01em;margin-top:.5em;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:3px solid var(--ink);padding:clamp(32px,4vw,56px) 0;margin-top:clamp(40px,5vw,80px);}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:baseline;}
+  footer .big{font-size:clamp(24px,3vw,46px);font-weight:700;letter-spacing:-.01em;}
+  footer .muted{color:#888;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+  footer .credit{margin-top:22px;color:#888;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;}
+
+  @media(max-width:880px){
+    body{padding:12px 0;overflow-x:hidden;}
+    h1{font-size:clamp(30px,11vw,64px);}
+    .sec-head h2{font-size:clamp(26px,7vw,48px);}
+    .eyebrow{letter-spacing:.2em;}
+    .meta-row{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:900px){
+    .stage.mono .logo{width:70%;max-width:400px;}
+    .leaders{display:none;}
+    .stage{display:flex;flex-direction:column;align-items:center;}
+    .stage .logo{width:100%;max-width:560px;}
+    .label{position:static;width:100%;max-width:600px;text-align:left;margin-top:32px;}
+    .label.left,.label.right{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Logo design: Natalie Lisa</div>
+    <h1>Anna Lisa</h1>
+    <div class="sub">Soft, refined, calm, trusted · Logo concept walk through</div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="card"><img src="annalisa-logo.png" alt="Anna Lisa, injection nurse logo"></div>
+  <div class="statement">
+    <p>This logo pairs a flowing hand-lettered script with a spaced, classic serif, so it feels personal and warm while still reading as professional and trusted. A single blush pink keeps the whole mark gentle and quietly luxurious. The lines that hold it together give the softness some structure, the way good care feels both kind and precise.</p>
+    <div class="meta-row">
+      <div class="cell"><div class="k">Client</div><div class="v">Anna Lisa</div></div>
+      <div class="cell"><div class="k">Practice</div><div class="v">Injection nurse</div></div>
+      <div class="cell"><div class="k">Format</div><div class="v">Logo suite</div></div>
+      <div class="cell"><div class="k">Colour</div><div class="v"><span class="swatch"></span>Blush #EDC7D7</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-head wrap">
+  <div class="num">A closer look</div>
+  <h2>The details, up close</h2>
+</div>
+
+<section class="lead wrap">
+  <p>Every part of the mark has a job, and together they read soft, clean and calm.</p>
+</section>
+
+<section class="annot wrap">
+  <div class="stage" id="stage">
+    <img class="logo" src="annalisa-logo.png" alt="Anna Lisa logo">
+    <svg class="leaders" id="leaders" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <div class="label right" style="top:2%" data-fx="0.80" data-fy="0.19">
+      <span class="tag">Warmth</span>
+      <h3>A personal hello</h3>
+      <p>Her first name in a flowing italic script, like a signature. It brings the human touch to the front.</p>
+    </div>
+    <div class="label left" style="top:18%" data-fx="0.10" data-fy="0.347">
+      <span class="tag k">Structure</span>
+      <h3>A clean line</h3>
+      <p>A fine solid rule gives the script a place to rest and keeps the whole mark composed.</p>
+    </div>
+    <div class="label right" style="top:40%" data-fx="0.80" data-fy="0.52">
+      <span class="tag">Trust</span>
+      <h3>Classic and steady</h3>
+      <p>Wide-spaced capitals feel calm and established, the confident counterpart to the script above.</p>
+    </div>
+    <div class="label left" style="top:58%" data-fx="0.12" data-fy="0.698">
+      <span class="tag k">Precision</span>
+      <h3>A gentle measure</h3>
+      <p>The dotted rule nods to the careful, measured detail of her work, without ever feeling clinical.</p>
+    </div>
+    <div class="label right" style="top:74%" data-fx="0.78" data-fy="0.83">
+      <span class="tag">Clarity</span>
+      <h3>Says what she does</h3>
+      <p>The lowercase italic line names her practice simply and softly, so clients know right away.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sec-head wrap" style="border-top:1px solid var(--rule)">
+  <div class="num">The logo suite</div>
+  <h2>Three marks, one voice</h2>
+</div>
+
+<section class="suite wrap">
+  <figure>
+    <div class="tile"><img src="annalisa-logo.png" alt="Anna Lisa primary logo"></div>
+    <figcaption>
+      <span class="tag">Primary</span>
+      <h3>The full logo</h3>
+      <p>Her name and practice together. The main mark for her website, signage and anywhere there is room to breathe.</p>
+    </figcaption>
+  </figure>
+  <figure>
+    <div class="tile"><img src="annalisa-monogram.png" alt="Anna Lisa A and L monogram"></div>
+    <figcaption>
+      <span class="tag">Monogram</span>
+      <h3>A and L, intertwined</h3>
+      <p>The script A loops through the classic L, the same pairing as the full logo in a single gesture. Lovely for packaging, cards and small details.</p>
+    </figcaption>
+  </figure>
+  <figure>
+    <div class="tile"><img src="annalisa-monogram-circle.png" alt="Anna Lisa monogram in a blush circle"></div>
+    <figcaption>
+      <span class="tag k">Seal</span>
+      <h3>The blush seal</h3>
+      <p>The monogram set in white on a soft pink circle. Made for social profile pictures, stickers and favicons.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<div class="sec-head wrap" style="border-top:1px solid var(--rule)">
+  <div class="num">The monogram</div>
+  <h2>A and L, up close</h2>
+</div>
+
+<section class="lead wrap">
+  <p>Fine points and big sweeping strokes: her craft and her style, in one small mark.</p>
+</section>
+
+<section class="annot wrap">
+  <div class="stage mono">
+    <img class="logo" src="annalisa-monogram.png" alt="Anna Lisa A and L monogram">
+    <svg class="leaders" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <div class="label right" style="top:2%" data-fx="0.505" data-fy="0.10">
+      <span class="tag">Precision</span>
+      <h3>The needle</h3>
+      <p>The fine wisp rising from the A tapers to a sharp point, like the tip of a needle: a quiet nod to her craft.</p>
+    </div>
+    <div class="label left" style="top:30%" data-fx="0.27" data-fy="0.525">
+      <span class="tag">Precision</span>
+      <h3>A delicate touch</h3>
+      <p>Each wisp thins to a fine point, the same light, careful touch she brings to every treatment.</p>
+    </div>
+    <div class="label right" style="top:46%" data-fx="0.71" data-fy="0.58">
+      <span class="tag k">Class</span>
+      <h3>Elegant sweeps</h3>
+      <p>The large flourishes loop with confidence through the L, polished, classic and timeless.</p>
+    </div>
+    <div class="label left" style="top:66%" data-fx="0.08" data-fy="0.78">
+      <span class="tag k">Hand-drawn</span>
+      <h3>Made by hand</h3>
+      <p>The big, generous loop of the A feels drawn with a pen, personal and graceful, never stiff.</p>
+    </div>
+  </div>
+</section>
+
+<section class="handnote wrap">
+  <div class="num">The feeling</div>
+  <p>Soft, feminine and quietly polished. This mark is meant to feel like walking into a calm, beautiful treatment room: welcoming, careful and completely in good hands.</p>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="big">Anna Lisa</div>
+    <div class="muted">Injection nurse · Logo concept</div>
+  </div>
+  <div class="wrap"><div class="credit">Logo design by Natalie Lisa</div></div>
+</footer>
+
+<script>
+  var NS = 'http://www.w3.org/2000/svg';
+  function drawLeaders(){
+    document.querySelectorAll('.stage').forEach(function(stage){
+    var svg = stage.querySelector('.leaders');
+    if(!svg || getComputedStyle(svg).display === 'none') return;
+    var img = stage.querySelector('.logo');
+    var sr = stage.getBoundingClientRect();
+    var pr = img.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + sr.width + ' ' + sr.height);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    stage.querySelectorAll('.label').forEach(function(label){
+      var fx = parseFloat(label.getAttribute('data-fx'));
+      var fy = parseFloat(label.getAttribute('data-fy'));
+      var isLeft = label.classList.contains('left');
+      var tr = (label.querySelector('.tag') || label).getBoundingClientRect();
+      var sx = (isLeft ? tr.right : tr.left) - sr.left;
+      var sy = tr.top - sr.top + tr.height / 2;
+      var ex = pr.left - sr.left + fx * pr.width;
+      var ey = pr.top - sr.top + fy * pr.height;
+      var line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', sx); line.setAttribute('y1', sy);
+      line.setAttribute('x2', ex); line.setAttribute('y2', ey);
+      svg.appendChild(line);
+      var end = document.createElementNS(NS, 'circle');
+      end.setAttribute('cx', ex); end.setAttribute('cy', ey);
+      end.setAttribute('r', 4); end.setAttribute('class', 'end');
+      svg.appendChild(end);
+    });
+    });
+  }
+  window.addEventListener('load', function(){ setTimeout(drawLeaders, 60); });
+  window.addEventListener('resize', drawLeaders);
+</script>
+
+</body>
+</html>
