@@ -21,6 +21,7 @@ h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.8rem,8
 .intro{color:var(--soft);margin:1rem 0 0}
 header{display:flex;align-items:center;gap:clamp(1.5rem,4vw,3rem);flex-wrap:wrap}
 .mark{width:clamp(88px,14vw,130px);height:auto;fill:var(--ink);flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero{text-align:center;margin:0 0 clamp(1rem,3vw,2rem)}
 .mainlogo{width:min(100%,520px);height:auto;margin:-6% auto -8%;display:block}
 .logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
@@ -62,7 +63,7 @@ footer{margin-top:4rem;font-size:.82rem;color:var(--soft)}
 
     <div>
       <p class="label">Brand cheat sheet</p>
-      <h1>Erin Northcott</h1>
+      <h1 class="vh">Erin Northcott</h1>
       <p class="intro">Fonts and colours used across erinnorthcott.com.</p>
     </div>
   </header>
